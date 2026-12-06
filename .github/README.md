@@ -33,8 +33,9 @@ The records do not show the causes.
 ## Contents
 
 - [`note/b0036-note.pdf`](../note/b0036-note.pdf): the note, 4 pages.
-- [`scripts/check_b0036.py`](../scripts/check_b0036.py): reads the four .mat files, checks 23 statements and
-  recomputes every value in the note; numpy and scipy only, no model fitted.
+- [`scripts/check_b0036.py`](../scripts/check_b0036.py): reads the four .mat files, runs 23 checks (4 of them
+  confirm the SHA-256 of the input files) and recomputes every value in the note; numpy and scipy only, no model
+  fitted.
 - [`results/`](../results): per-discharge tables, the flag list, the figure, `summary.json` and the printed output.
 - [`README.md`](../README.md): data source, input checksums, definitions and the list of checks.
 
