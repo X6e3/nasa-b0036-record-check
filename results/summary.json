@@ -1,0 +1,643 @@
+{
+ "script": "check_b0036.py",
+ "inputs": {
+  "B0036": {
+   "file": "B0036.mat",
+   "sha256": "40511cccf0262d61b8345fdfe6c4e0a67ccc42e7f5e869ec32c7f33619e7dc15"
+  },
+  "B0033": {
+   "file": "B0033.mat",
+   "sha256": "3f6b44d7e123b9e9e4a26c3651acd0b9f38ca4d21aac3930bd9197ccf8b04426"
+  },
+  "B0034": {
+   "file": "B0034.mat",
+   "sha256": "d8cd5faff49f0d5672736327c5cd16913e0a0f08fb2817f672f52a67184cb885"
+  },
+  "B0005": {
+   "file": "B0005.mat",
+   "sha256": "0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0"
+  }
+ },
+ "step": {
+  "early_dT_range_c": [
+   1.25,
+   2.16
+  ],
+  "late_dT_range_c": [
+   10.92,
+   13.1
+  ],
+  "change_21_to_22_c": 10.16,
+  "next_largest_change_c": 1.56,
+  "end_minus_start_21_22_c": [
+   0.83,
+   11.64
+  ],
+  "discharge_21": {
+   "cycle_index": 49,
+   "start": "2009-06-23T04:27:04",
+   "dT_c": 1.4827119021887754
+  },
+  "discharge_22": {
+   "cycle_index": 53,
+   "start": "2009-06-26T15:29:34",
+   "dT_c": 11.644269851382305
+  }
+ },
+ "shape": {
+  "peak_fraction_2_21": [
+   0.378,
+   0.487
+  ],
+  "fall_before_cutoff_2_21_c": [
+   0.44,
+   1.3
+  ],
+  "peak_fraction_22_197": [
+   1.0,
+   1.0
+  ],
+  "discharge_1_partial_peak_fraction": 0.908
+ },
+ "charges": {
+  "definition": "CC phase ends when Voltage_measured first reaches 4.195 V; rise after the lowest temperature within the CC phase; reported, not asserted",
+  "rewarm_median_1_21_c": 0.07,
+  "rewarm_median_22_197_c": 0.62,
+  "overlap_counts": {
+   "early_at_or_above_later_min": 1,
+   "later_at_or_below_early_max": 110
+  },
+  "rewarm_after_1_21_c": [
+   0.0,
+   0.69
+  ],
+  "rewarm_after_22_197_c": [
+   0.32,
+   2.81
+  ],
+  "split_by_previous_record_post_hoc": {
+   "discharge": {
+    "n_early": 16,
+    "n_later": 135,
+    "early_c": [
+     0.0,
+     0.102
+    ],
+    "later_c": [
+     0.318,
+     0.885
+    ]
+   },
+   "impedance": {
+    "n_early": 5,
+    "n_later": 41,
+    "early_c": [
+     0.156,
+     0.692
+    ],
+    "later_c": [
+     2.076,
+     2.814
+    ]
+   }
+  },
+  "records_between_21_and_22": [
+   {
+    "cycle_index": 50,
+    "type": "impedance",
+    "start": "2009-06-23T05:25:42"
+   },
+   {
+    "cycle_index": 51,
+    "type": "charge",
+    "start": "2009-06-23T05:57:28",
+    "rewarm_c": 0.22
+   },
+   {
+    "cycle_index": 52,
+    "type": "impedance",
+    "start": "2009-06-23T09:02:17"
+   }
+  ],
+  "gap_last_record_to_22_h": 78.45
+ },
+ "siblings": {
+  "B0033": {
+   "max_start_diff_s": 0.0,
+   "change_21_to_22_c": 0.58,
+   "dT_range_c": [
+    11.26,
+    34.45
+   ]
+  },
+  "B0034": {
+   "max_start_diff_s": 0.0,
+   "change_21_to_22_c": 0.71,
+   "dT_range_c": [
+    27.92,
+    34.91
+   ]
+  }
+ },
+ "timing_vs_4A_cells": {
+  "lag_2_21_s": [
+   -267.7,
+   20.2
+  ],
+  "lag_median_2_21_s": -21.0,
+  "lag_22_197_s": [
+   1535.8,
+   2754.8
+  ],
+  "tail_corr_2_21": [
+   0.896,
+   0.99
+  ],
+  "tail_corr_22_197": [
+   -0.969,
+   -0.684
+  ],
+  "b0034_peak_2_21_s": [
+   1407.9,
+   1597.0
+  ],
+  "peak_time_corr_2_21": 0.642,
+  "rise_ratio_b0036_b0034_median_2_21": 0.055
+ },
+ "b0005_peak": {
+  "at_cutoff": 165,
+  "n": 168,
+  "one_sample_before": [
+   45,
+   59,
+   77
+  ],
+  "drop_c": [
+   0.026,
+   0.057
+  ]
+ },
+ "b0005_dT_range_c": [
+  13.74,
+  17.31
+ ],
+ "longest_gaps": [
+  {
+   "from": 45,
+   "to": 46,
+   "days": 12.84,
+   "dT_change_c": 0.66
+  },
+  {
+   "from": 155,
+   "to": 156,
+   "days": 8.69,
+   "dT_change_c": 0.13
+  },
+  {
+   "from": 66,
+   "to": 67,
+   "days": 5.33,
+   "dT_change_c": 0.02
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "days": 3.46,
+   "dT_change_c": 10.16
+  },
+  {
+   "from": 42,
+   "to": 43,
+   "days": 1.36,
+   "dT_change_c": -0.21
+  }
+ ],
+ "flags": {
+  "B0033": {
+   "nan_charge_cycle_index": [
+    112,
+    278
+   ],
+   "two_highest_first_sample_v": [
+    {
+     "discharge_no": 46,
+     "cycle_index": 113,
+     "Vmax_v": 4.297,
+     "capacity_ah": 1.885,
+     "duration_s": 3595.3
+    },
+    {
+     "discharge_no": 114,
+     "cycle_index": 279,
+     "Vmax_v": 4.468,
+     "capacity_ah": 1.804,
+     "duration_s": 4424.2
+    }
+   ],
+   "previous_charge_has_nan": [
+    true,
+    true
+   ],
+   "nan_charges": [
+    {
+     "cycle_index": 112,
+     "duration_s": 4952.2,
+     "n_samples": 1040,
+     "nan_positions": [
+      1040
+     ]
+    },
+    {
+     "cycle_index": 278,
+     "duration_s": 3379.7,
+     "n_samples": 494,
+     "nan_positions": [
+      492
+     ]
+    }
+   ],
+   "other_charge_duration_range_s": [
+    10181.3,
+    10818.8
+   ],
+   "highest_other_first_sample_v": 4.202
+  },
+  "B0034": {
+   "nan_charge_cycle_index": [
+    112,
+    278
+   ],
+   "two_highest_first_sample_v": [
+    {
+     "discharge_no": 46,
+     "cycle_index": 113,
+     "Vmax_v": 4.268,
+     "capacity_ah": 1.82,
+     "duration_s": 3595.3
+    },
+    {
+     "discharge_no": 114,
+     "cycle_index": 279,
+     "Vmax_v": 4.445,
+     "capacity_ah": 1.742,
+     "duration_s": 4424.2
+    }
+   ],
+   "previous_charge_has_nan": [
+    true,
+    true
+   ],
+   "nan_charges": [
+    {
+     "cycle_index": 112,
+     "duration_s": 4952.2,
+     "n_samples": 1040,
+     "nan_positions": [
+      1040
+     ]
+    },
+    {
+     "cycle_index": 278,
+     "duration_s": 3379.7,
+     "n_samples": 494,
+     "nan_positions": [
+      492
+     ]
+    }
+   ],
+   "other_charge_duration_range_s": [
+    10181.3,
+    10818.8
+   ],
+   "highest_other_first_sample_v": 4.194
+  },
+  "B0036": {
+   "nan_charge_cycle_index": [
+    112,
+    278
+   ],
+   "two_highest_first_sample_v": [
+    {
+     "discharge_no": 46,
+     "cycle_index": 113,
+     "Vmax_v": 4.29,
+     "capacity_ah": 1.985,
+     "duration_s": 3595.3
+    },
+    {
+     "discharge_no": 114,
+     "cycle_index": 279,
+     "Vmax_v": 4.519,
+     "capacity_ah": 2.444,
+     "duration_s": 4424.2
+    }
+   ],
+   "previous_charge_has_nan": [
+    true,
+    true
+   ],
+   "nan_charges": [
+    {
+     "cycle_index": 112,
+     "duration_s": 4952.2,
+     "n_samples": 1040,
+     "nan_positions": [
+      1040
+     ]
+    },
+    {
+     "cycle_index": 278,
+     "duration_s": 3379.7,
+     "n_samples": 494,
+     "nan_positions": [
+      492
+     ]
+    }
+   ],
+   "other_charge_duration_range_s": [
+    10181.3,
+    10818.8
+   ],
+   "highest_other_first_sample_v": 4.187
+  }
+ },
+ "b0036_two_highest_capacity": [
+  [
+   114,
+   2.444
+  ],
+  [
+   46,
+   1.985
+  ]
+ ],
+ "b0036_capacity_max_2_6_ah": 1.804,
+ "other_channels_21_22": {
+  "dV_on_v": {
+   "change_21_22": -2.902,
+   "unit": "mV",
+   "rank_of_abs_change": 23,
+   "n_changes": 195
+  },
+  "R_on_ohm": {
+   "change_21_22": -1.743,
+   "unit": "mOhm",
+   "rank_of_abs_change": 14,
+   "n_changes": 195
+  },
+  "Vmin_v": {
+   "change_21_22": -72.003,
+   "unit": "mV",
+   "rank_of_abs_change": 3,
+   "n_changes": 195
+  },
+  "load_on_s": {
+   "change_21_22": 30.954,
+   "unit": "s",
+   "rank_of_abs_change": 13,
+   "n_changes": 195
+  },
+  "capacity_ah": {
+   "change_21_22": 16.788,
+   "unit": "mAh",
+   "rank_of_abs_change": 13,
+   "n_changes": 195
+  },
+  "impedance_10_before_after": {
+   "Re_ohm": [
+    0.10207,
+    0.10211
+   ],
+   "Rct_ohm": [
+    0.13077,
+    0.1259
+   ]
+  }
+ },
+ "quoted_values": {
+  "run_span": [
+   "2009-06-19 17:18",
+   "2009-08-25 08:35"
+  ],
+  "load_on_2_197_s": {
+   "B0036": [
+    2803.8,
+    4400.7,
+    3049.7
+   ],
+   "B0034": [
+    1231.8,
+    1713.0,
+    1310.3
+   ],
+   "B0033": [
+    188.1,
+    1759.9,
+    1376.8
+   ]
+  },
+  "threshold_same_0p2_1p0": true,
+  "vmin_v": {
+   "d21": 2.699,
+   "d22": 2.627,
+   "range_2_197": [
+    2.602,
+    2.699
+   ]
+  },
+  "capacity_change_mah": {
+   "B0036_66_67": 17.6,
+   "B0033_21_22": 110.1,
+   "B0034_21_22": 227.8
+  },
+  "cycle_labels": [
+   [
+    5,
+    2,
+    24.88,
+    26.55,
+    25.58
+   ],
+   [
+    17,
+    7,
+    23.78,
+    25.43,
+    24.58
+   ],
+   [
+    25,
+    11,
+    23.71,
+    25.38,
+    24.63
+   ],
+   [
+    37,
+    16,
+    24.39,
+    26.01,
+    25.56
+   ],
+   [
+    47,
+    20,
+    24.45,
+    25.7,
+    25.0
+   ]
+  ],
+  "charge_first_T": {
+   "before 22": [
+    21,
+    23.95,
+    27.12,
+    24.71
+   ],
+   "after 22": [
+    176,
+    24.35,
+    38.61,
+    35.84
+   ]
+  },
+  "b0033_short": {
+   "discharges": [
+    1,
+    2,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147
+   ],
+   "load_on_s": [
+    168.4,
+    630.5
+   ],
+   "others_min_load_on_s": 991.0
+  }
+ },
+ "checks": [
+  {
+   "check": "sha256 B0036",
+   "pass": true,
+   "detail": "40511cccf0262d61b8345fdfe6c4e0a67ccc42e7f5e869ec32c7f33619e7dc15"
+  },
+  {
+   "check": "sha256 B0033",
+   "pass": true,
+   "detail": "3f6b44d7e123b9e9e4a26c3651acd0b9f38ca4d21aac3930bd9197ccf8b04426"
+  },
+  {
+   "check": "sha256 B0034",
+   "pass": true,
+   "detail": "d8cd5faff49f0d5672736327c5cd16913e0a0f08fb2817f672f52a67184cb885"
+  },
+  {
+   "check": "sha256 B0005",
+   "pass": true,
+   "detail": "0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0"
+  },
+  {
+   "check": "sync: B0033/B0034/B0036 share every operation type and start time, and discharge time vectors",
+   "pass": true,
+   "detail": "486 operations; identical types/starts True; identical discharge Time vectors True"
+  },
+  {
+   "check": "B0036 discharge count",
+   "pass": true,
+   "detail": "197 discharge records"
+  },
+  {
+   "check": "B0036 ambient field constant",
+   "pass": true,
+   "detail": "ambient_temperature values: [24.0]"
+  },
+  {
+   "check": "step: discharges 1-21 vs 22-197 do not overlap",
+   "pass": true,
+   "detail": "dT 1-21 in [1.25, 2.16] C; dT 22-197 in [10.92, 13.10] C"
+  },
+  {
+   "check": "step: largest change between consecutive discharges is 21 -> 22",
+   "pass": true,
+   "detail": "largest |change| 10.16 C between 21 and 22; next largest 1.56 C"
+  },
+  {
+   "check": "shape: discharges 2-21 peak before cut-off, 22-197 at cut-off",
+   "pass": true,
+   "detail": "peak position 2-21 in [0.38, 0.49] of load-on time, fall before cut-off [0.44, 1.30] C; 22-197 in [1.00, 1.00]; discharge 1 (partial: 1800 s, 1.002 Ah, starts at 3.848 V) not used, its value 0.908"
+  },
+  {
+   "check": "B0033: same start times as B0036, no step at 21 -> 22",
+   "pass": true,
+   "detail": "197 discharges, max start-time difference 0 s, dT change 21->22 +0.58 C"
+  },
+  {
+   "check": "B0034: same start times as B0036, no step at 21 -> 22",
+   "pass": true,
+   "detail": "197 discharges, max start-time difference 0 s, dT change 21->22 +0.71 C"
+  },
+  {
+   "check": "timing: B0036 peak near the B0034 peak in 2-21, long after it in 22-197; tail moves with the 4 A cells in 2-21, against them in 22-197",
+   "pass": true,
+   "detail": "peak(B0036) - peak(B0034) 2-21 in [-268, 20] s (median -21), 22-197 in [1536, 2755] s; correlation with B0033/B0034 after both stop and while B0036 is still on load: 2-21 in [+0.896, +0.990], 22-197 in [-0.969, -0.684]"
+  },
+  {
+   "check": "B0005 2 A reference: every discharge rises more than B0036 discharges 1-21 and peaks at cut-off or one sample before it",
+   "pass": true,
+   "detail": "B0005 dT in [13.74, 17.31] C over 168 discharges; maximum under load at cut-off in 165 of 168; in discharges [45, 59, 77] one sample earlier, 0.026-0.057 C above the cut-off value (peak position 0.9966-0.9969 of load-on time)"
+  },
+  {
+   "check": "gaps: 21 -> 22 is not the longest pause, and no longer pause shows a step",
+   "pass": true,
+   "detail": "45->46: 12.84 d, dT change +0.66 C; 155->156: 8.69 d, dT change +0.13 C; 66->67: 5.33 d, dT change +0.02 C; 21->22: 3.46 d, dT change +10.16 C; 42->43: 1.36 d, dT change -0.21 C"
+  },
+  {
+   "check": "B0033: the two highest voltages before load are discharges 46 and 114, each right after a charge with NaN",
+   "pass": true,
+   "detail": "first sample V: [(46, 4.297), (114, 4.468)], next highest 4.202 V (first sample within 1 mV of the record max, near-zero current: True); charge records with NaN at cycle index [112, 278]"
+  },
+  {
+   "check": "B0033: the two charges with NaN are the two shortest; one NaN in each measured channel, none in Time or the charger-side channels",
+   "pass": true,
+   "detail": "cycle(112) 4952 s, NaN at sample [1040] of 1040; cycle(278) 3380 s, NaN at sample [492] of 494; other charges 10181-10819 s"
+  },
+  {
+   "check": "B0034: the two highest voltages before load are discharges 46 and 114, each right after a charge with NaN",
+   "pass": true,
+   "detail": "first sample V: [(46, 4.268), (114, 4.445)], next highest 4.194 V (first sample within 1 mV of the record max, near-zero current: True); charge records with NaN at cycle index [112, 278]"
+  },
+  {
+   "check": "B0034: the two charges with NaN are the two shortest; one NaN in each measured channel, none in Time or the charger-side channels",
+   "pass": true,
+   "detail": "cycle(112) 4952 s, NaN at sample [1040] of 1040; cycle(278) 3380 s, NaN at sample [492] of 494; other charges 10181-10819 s"
+  },
+  {
+   "check": "B0036: the two highest voltages before load are discharges 46 and 114, each right after a charge with NaN",
+   "pass": true,
+   "detail": "first sample V: [(46, 4.29), (114, 4.519)], next highest 4.187 V (first sample within 1 mV of the record max, near-zero current: True); charge records with NaN at cycle index [112, 278]"
+  },
+  {
+   "check": "B0036: the two charges with NaN are the two shortest; one NaN in each measured channel, none in Time or the charger-side channels",
+   "pass": true,
+   "detail": "cycle(112) 4952 s, NaN at sample [1040] of 1040; cycle(278) 3380 s, NaN at sample [492] of 494; other charges 10181-10819 s"
+  },
+  {
+   "check": "B0036: the two highest recorded Capacity values are discharges 114 and 46",
+   "pass": true,
+   "detail": "[(114, 2.444), (46, 1.985)]; next highest 1.804 Ah (discharge 3); highest of discharges 2-6: 1.804 Ah"
+  },
+  {
+   "check": "B0036 discharge 114: recorded Capacity equals integrated measured current",
+   "pass": true,
+   "detail": "recorded 2.4441 Ah, integral 2.4441 Ah, record 4424.2 s"
+  }
+ ],
+ "all_pass": true
+}

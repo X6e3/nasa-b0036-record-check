@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this check, its flag list or the note, please cite the archived version."
+title: "NASA PCoE battery data: a change in B0036's recorded temperature and two shared pre-load voltage anomalies"
+type: software
+authors:
+  - family-names: "Koç"
+    given-names: "Can"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0007-7386-3295"
+doi: 10.5281/zenodo.24892543
+version: "1"
+date-released: 2026-12-06
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/X6e3/nasa-b0036-record-check"
+keywords:
+  - lithium-ion battery
+  - NASA PCoE battery data set
+  - B0036
+  - B0033
+  - B0034
+  - data quality
+  - temperature measurement
+  - benchmark data
+  - prognostics and health management
+preferred-citation:
+  type: report
+  title: "NASA PCoE battery data: a change in B0036's recorded temperature and two shared pre-load voltage anomalies"
+  authors:
+    - family-names: "Koç"
+      given-names: "Can"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0007-7386-3295"
+  doi: 10.5281/zenodo.24892543
+  year: 2026
+  publisher:
+    name: "Zenodo"

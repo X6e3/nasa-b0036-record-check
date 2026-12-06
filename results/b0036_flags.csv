@@ -1,0 +1,55 @@
+cell,record_type,cycle_index,discharge_no,flag,note
+B0033,charge,112,,short_charge_with_nan,4952 s; one NaN in each measured channel
+B0033,discharge,113,46,high_voltage_before_load,4.297 V before load; follows a short charge with NaN; Capacity 1.885 Ah
+B0033,charge,278,,short_charge_with_nan,3380 s; one NaN in each measured channel
+B0033,discharge,279,114,high_voltage_before_load,4.468 V before load; follows a short charge with NaN; Capacity 1.804 Ah
+B0034,charge,112,,short_charge_with_nan,4952 s; one NaN in each measured channel
+B0034,discharge,113,46,high_voltage_before_load,4.268 V before load; follows a short charge with NaN; Capacity 1.820 Ah
+B0034,charge,278,,short_charge_with_nan,3380 s; one NaN in each measured channel
+B0034,discharge,279,114,high_voltage_before_load,4.445 V before load; follows a short charge with NaN; Capacity 1.742 Ah
+B0036,discharge,1,1,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,3,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,5,2,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,6,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,7,3,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,8,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,9,4,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,10,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,11,5,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,12,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,13,6,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,15,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,17,7,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,18,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,19,8,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,20,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,21,9,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,22,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,23,10,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,24,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,25,11,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,27,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,29,12,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,30,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,31,13,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,32,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,33,14,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,34,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,35,15,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,36,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,37,16,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,39,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,41,17,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,42,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,43,18,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,44,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,45,19,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,46,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,47,20,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,48,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,discharge,49,21,temperature_early_regime,"rise 1.25-2.16 C, peak before cut-off; differs from discharges 22-197"
+B0036,charge,51,,temperature_same_period,recorded before discharge 22; temperature not checked separately
+B0036,charge,112,,short_charge_with_nan,4952 s; one NaN in each measured channel
+B0036,discharge,113,46,high_voltage_before_load,4.290 V before load; follows a short charge with NaN; Capacity 1.985 Ah
+B0036,charge,278,,short_charge_with_nan,3380 s; one NaN in each measured channel
+B0036,discharge,279,114,high_voltage_before_load,4.519 V before load; follows a short charge with NaN; Capacity 2.444 Ah
