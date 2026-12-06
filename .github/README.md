@@ -37,10 +37,25 @@ The records do not show the causes.
   confirm the SHA-256 of the input files) and recomputes every value in the note; numpy and scipy only, no model
   fitted.
 - [`results/`](../results): per-discharge tables, the flag list, the figure, `summary.json` and the printed output.
+- [`data/`](../data): the four NASA input files, unchanged, with their source and SHA-256
+  ([`data/README.md`](../data/README.md)). The NASA download link returned HTTP 403 on 4 and 6 December 2026.
 - [`README.md`](../README.md): data source, input checksums, definitions and the list of checks.
 
-The files outside `.github/`, `note/` and `CITATION.cff` are the archived package, byte for byte
+The files outside `.github/`, `data/`, `note/` and `CITATION.cff` are the archived package, byte for byte
 (`SHA256SUMS.txt`). If you find a mistake, please open an issue.
+
+## Run
+
+Python 3 with numpy and scipy:
+
+```
+python3 scripts/check_b0036.py --b0036 data/B0036.mat --b0033 data/B0033.mat --b0034 data/B0034.mat \
+    --b0005 data/B0005.mat --out out/
+```
+
+Exit status 0 means all 23 checks passed. With the versions listed in `README.md`, the seven files written to `out/`
+(`summary.json`, the four per-discharge tables, `b0036_flags.csv`, `b0036_check.svg`) and the printed output
+match those in `results/` byte for byte; the PDF and PNG figures are made from the SVG with rsvg-convert.
 
 ## Cite
 
@@ -50,4 +65,5 @@ anomalies. Zenodo. https://doi.org/10.5281/zenodo.24892543
 ## License
 
 The script is released under the Apache License 2.0 (`LICENSE`); the note, the figure, the outputs and this text
-under CC BY 4.0. The input data belong to the NASA Prognostics Data Repository.
+under CC BY 4.0. The input data in `data/` belong to the NASA Prognostics Data Repository and are not
+covered by these licenses.
