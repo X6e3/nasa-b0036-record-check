@@ -7,9 +7,16 @@ authors:
     given-names: "Can"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0007-7386-3295"
-doi: 10.5281/zenodo.24892543
-version: "1"
-date-released: 2026-12-06
+doi: 10.5281/zenodo.24950262
+version: "2"
+date-released: 2026-12-07
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24892542
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.24892543
+    description: "Version 1"
 license:
   - Apache-2.0
   - CC-BY-4.0
@@ -32,7 +39,7 @@ preferred-citation:
       given-names: "Can"
       affiliation: "Independent Researcher"
       orcid: "https://orcid.org/0009-0007-7386-3295"
-  doi: 10.5281/zenodo.24892543
+  doi: 10.5281/zenodo.24950262
   year: 2026
   publisher:
     name: "Zenodo"

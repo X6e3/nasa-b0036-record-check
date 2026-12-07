@@ -27,6 +27,15 @@ PASS B0036: the two highest voltages before load are discharges 46 and 114, each
 PASS B0036: the two charges with NaN are the two shortest; one NaN in each measured channel, none in Time or the charger-side channels: cycle(112) 4952 s, NaN at sample [1040] of 1040; cycle(278) 3380 s, NaN at sample [492] of 494; other charges 10181-10819 s
 PASS B0036: the two highest recorded Capacity values are discharges 114 and 46: [(114, 2.444), (46, 1.985)]; next highest 1.804 Ah (discharge 3); highest of discharges 2-6: 1.804 Ah
 PASS B0036 discharge 114: recorded Capacity equals integrated measured current: recorded 2.4441 Ah, integral 2.4441 Ah, record 4424.2 s
+PASS average temperature: B0036 discharges 1-21 vs 22-197 do not overlap, and the 21 -> 22 change exceeds the whole range of 22-197: 1-21 in [24.83, 27.25] C; 22-197 in [30.07, 34.70] C; 21 -> 22 +7.81 C = 1.69 x the range of 22-197
+PASS average temperature: every B0036 discharge 1-21 is below every B0005 discharge: B0036 1-21 at most 27.25 C; B0005 in [31.33, 34.31] C
+INFO average temperature 21 -> 22, B0036: 24.99 -> 32.80 C (+7.81); first sample 23.98 -> 25.98 C (+2.00); average minus first sample +5.81 C
+INFO average temperature 21 -> 22, B0033: 36.25 -> 38.88 C (+2.63); first sample 24.19 -> 25.94 C (+1.75); average minus first sample +0.88 C
+INFO average temperature 21 -> 22, B0034: 37.06 -> 39.95 C (+2.89); first sample 23.97 -> 25.94 C (+1.97); average minus first sample +0.91 C
+INFO B0036 correlation of average temperature with recorded Capacity: discharges 22-197 +0.352, all 197 -0.035
+INFO same without discharges 46 and 114: discharges 22-197 +0.211, all -0.154
+INFO B0036 time-weighted average temperature: 1-21 in [24.83, 27.26] C, 22-197 in [30.11, 34.74] C, 21 -> 22 +7.84 C, minus first sample +5.84 C; largest difference from the sample average 0.042 C
+PASS Capacity relative to the median of the nine discharges centred on it (fewer at the ends): in each of B0033, B0034 and B0036 the two largest values belong to discharges 46 and 114: B0033 46 +16.1 %, 114 +29.3 %; B0034 46 +18.7 %, 114 +29.2 %; B0036 46 +12.7 %, 114 +45.6 %; next largest +9.9 % (B0034, discharge 22)
 INFO 21->22 change in dV_on_v: -2.90 mV, rank 23 of 195 consecutive changes by size
 INFO 21->22 change in R_on_ohm: -1.74 mOhm, rank 14 of 195 consecutive changes by size
 INFO 21->22 change in Vmin_v: -72.00 mV, rank 3 of 195 consecutive changes by size

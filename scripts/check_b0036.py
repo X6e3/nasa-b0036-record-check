@@ -546,6 +546,89 @@ def main():
     summary["b0036_two_highest_capacity"] = over
     summary["b0036_capacity_max_2_6_ah"] = round(fresh, 3)
 
+    # 4.1 the average temperature of a discharge record, a feature used in published work
+    for cell in paths:
+        for r in tables[cell]:
+            T = arr(cycles[cell][r["cycle_index"] - 1].data, "Temperature_measured")
+            r["T_mean_c"] = float(np.mean(T[np.isfinite(T)]))
+    m36 = np.array([r["T_mean_c"] for r in D])
+    e_av, l_av = m36[:21], m36[21:]
+    j_av = m36[21] - m36[20]
+    check(res, "average temperature: B0036 discharges 1-21 vs 22-197 do not overlap, and the 21 -> 22 change "
+               "exceeds the whole range of 22-197",
+          e_av.max() < l_av.min() and abs(j_av) > l_av.max() - l_av.min(),
+          f"1-21 in [{e_av.min():.2f}, {e_av.max():.2f}] C; 22-197 in [{l_av.min():.2f}, {l_av.max():.2f}] C; "
+          f"21 -> 22 {j_av:+.2f} C = {abs(j_av) / (l_av.max() - l_av.min()):.2f} x the range of 22-197")
+    m05 = np.array([r["T_mean_c"] for r in tables["B0005"]])
+    check(res, "average temperature: every B0036 discharge 1-21 is below every B0005 discharge",
+          e_av.max() < m05.min(),
+          f"B0036 1-21 at most {e_av.max():.2f} C; B0005 in [{m05.min():.2f}, {m05.max():.2f}] C")
+    dec = {}
+    for cell in ("B0036", "B0033", "B0034"):
+        r21, r22 = tables[cell][20], tables[cell][21]
+        d_avg = r22["T_mean_c"] - r21["T_mean_c"]
+        d_first = r22["T0_c"] - r21["T0_c"]
+        dec[cell] = {"average_21_22_c": [round(r21["T_mean_c"], 2), round(r22["T_mean_c"], 2)],
+                     "average_change_c": round(d_avg, 2), "first_sample_change_c": round(d_first, 2),
+                     "average_minus_first_change_c": round(d_avg - d_first, 2)}
+        print(f"INFO average temperature 21 -> 22, {cell}: {r21['T_mean_c']:.2f} -> {r22['T_mean_c']:.2f} C "
+              f"({d_avg:+.2f}); first sample {r21['T0_c']:.2f} -> {r22['T0_c']:.2f} C ({d_first:+.2f}); "
+              f"average minus first sample {d_avg - d_first:+.2f} C")
+    c_late = float(np.corrcoef(m36[21:], caps[21:])[0, 1])
+    c_all = float(np.corrcoef(m36, caps)[0, 1])
+    print(f"INFO B0036 correlation of average temperature with recorded Capacity: discharges 22-197 {c_late:+.3f}, "
+          f"all 197 {c_all:+.3f}")
+    keep = ~np.isin(np.array([r["discharge_no"] for r in D]), [46, 114])
+    c_late_x = float(np.corrcoef(m36[21:][keep[21:]], caps[21:][keep[21:]])[0, 1])
+    c_all_x = float(np.corrcoef(m36[keep], caps[keep])[0, 1])
+    print(f"INFO same without discharges 46 and 114: discharges 22-197 {c_late_x:+.3f}, all {c_all_x:+.3f}")
+    tw = []
+    for r in D:
+        cd = cycles["B0036"][r["cycle_index"] - 1].data
+        tt, TT = arr(cd, "Time"), arr(cd, "Temperature_measured")
+        tw.append(float(_trapz(TT, tt) / (tt[-1] - tt[0])))
+    tw = np.array(tw)
+    d_tw = tw[21] - tw[20]
+    print(f"INFO B0036 time-weighted average temperature: 1-21 in [{tw[:21].min():.2f}, {tw[:21].max():.2f}] C, "
+          f"22-197 in [{tw[21:].min():.2f}, {tw[21:].max():.2f}] C, 21 -> 22 {d_tw:+.2f} C, minus first sample "
+          f"{d_tw - (D[21]['T0_c'] - D[20]['T0_c']):+.2f} C; largest difference from the sample average "
+          f"{np.max(np.abs(tw - m36)):.3f} C")
+    summary["average_temperature"] = {
+        "B0036_1_21_c": [round(float(e_av.min()), 2), round(float(e_av.max()), 2)],
+        "B0036_22_197_c": [round(float(l_av.min()), 2), round(float(l_av.max()), 2)],
+        "B0036_change_21_22_c": round(float(j_av), 2),
+        "B0036_change_over_range_22_197": round(float(abs(j_av) / (l_av.max() - l_av.min())), 2),
+        "B0005_c": [round(float(m05.min()), 2), round(float(m05.max()), 2)],
+        "decomposition_21_22": dec,
+        "B0036_corr_with_capacity": {"22_197": round(c_late, 3), "all": round(c_all, 3),
+                                     "22_197_without_46_114": round(c_late_x, 3),
+                                     "all_without_46_114": round(c_all_x, 3)},
+        "B0036_time_weighted": {"1_21_c": [round(float(tw[:21].min()), 2), round(float(tw[:21].max()), 2)],
+                                "22_197_c": [round(float(tw[21:].min()), 2), round(float(tw[21:].max()), 2)],
+                                "change_21_22_c": round(float(d_tw), 2),
+                                "max_abs_diff_from_sample_average_c": round(float(np.max(np.abs(tw - m36))), 3)},
+    }
+
+    # capacity relative to the median of the nine discharges centred on it (version 2)
+    excur, third = {}, []
+    for cell in ("B0033", "B0034", "B0036"):
+        cp = np.array([r["capacity_ah"] for r in tables[cell]])
+        med = np.array([np.median(cp[max(0, i - 4):i + 5]) for i in range(cp.size)])
+        rel = 100.0 * (cp / med - 1.0)
+        order = np.argsort(-rel, kind="stable")
+        excur[cell] = {"finite": bool(np.isfinite(rel).all()),
+                       "top2": sorted(int(i) + 1 for i in order[:2]),
+                       "46": round(float(rel[45]), 1), "114": round(float(rel[113]), 1),
+                       "third": [int(order[2]) + 1, round(float(rel[order[2]]), 1)]}
+        third.append((float(rel[order[2]]), cell, int(order[2]) + 1))
+    nxt = max(third)
+    check(res, "Capacity relative to the median of the nine discharges centred on it (fewer at the ends): in each of "
+               "B0033, B0034 and B0036 the two largest values belong to discharges 46 and 114",
+          all(v["finite"] and v["top2"] == [46, 114] for v in excur.values()),
+          "; ".join(f"{c} 46 {v['46']:+.1f} %, 114 {v['114']:+.1f} %" for c, v in excur.items()) +
+          f"; next largest {nxt[0]:+.1f} % ({nxt[1]}, discharge {nxt[2]})")
+    summary["capacity_relative_to_rolling_median_pct"] = excur
+
     # other channels across 21 -> 22 (reported, not asserted)
     other = {}
     for key, unit, scale in (("dV_on_v", "mV", 1e3), ("R_on_ohm", "mOhm", 1e3), ("Vmin_v", "mV", 1e3),
@@ -670,7 +753,7 @@ def main():
 
     # tables
     keys = ["discharge_no", "cycle_index", "start", "ambient_c", "duration_s", "load_on_s", "T0_c", "Tmax_c", "dT_c",
-            "dT_end_c", "peak_fraction", "drop_before_cutoff_c", "V_first_v", "Vmax_v", "Vmin_v", "dV_on_v", "R_on_ohm", "capacity_ah",
+            "dT_end_c", "T_mean_c", "peak_fraction", "drop_before_cutoff_c", "V_first_v", "Vmax_v", "Vmin_v", "dV_on_v", "R_on_ohm", "capacity_ah",
             "integrated_ah", "nan_count"]
     for cell in paths:
         with open(os.path.join(a.out, f"{cell}_discharges.csv"), "w", newline="") as f:

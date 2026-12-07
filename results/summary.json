@@ -373,6 +373,110 @@
   ]
  ],
  "b0036_capacity_max_2_6_ah": 1.804,
+ "average_temperature": {
+  "B0036_1_21_c": [
+   24.83,
+   27.25
+  ],
+  "B0036_22_197_c": [
+   30.07,
+   34.7
+  ],
+  "B0036_change_21_22_c": 7.81,
+  "B0036_change_over_range_22_197": 1.69,
+  "B0005_c": [
+   31.33,
+   34.31
+  ],
+  "decomposition_21_22": {
+   "B0036": {
+    "average_21_22_c": [
+     24.99,
+     32.8
+    ],
+    "average_change_c": 7.81,
+    "first_sample_change_c": 2.0,
+    "average_minus_first_change_c": 5.81
+   },
+   "B0033": {
+    "average_21_22_c": [
+     36.25,
+     38.88
+    ],
+    "average_change_c": 2.63,
+    "first_sample_change_c": 1.75,
+    "average_minus_first_change_c": 0.88
+   },
+   "B0034": {
+    "average_21_22_c": [
+     37.06,
+     39.95
+    ],
+    "average_change_c": 2.89,
+    "first_sample_change_c": 1.97,
+    "average_minus_first_change_c": 0.91
+   }
+  },
+  "B0036_corr_with_capacity": {
+   "22_197": 0.352,
+   "all": -0.035,
+   "22_197_without_46_114": 0.211,
+   "all_without_46_114": -0.154
+  },
+  "B0036_time_weighted": {
+   "1_21_c": [
+    24.83,
+    27.26
+   ],
+   "22_197_c": [
+    30.11,
+    34.74
+   ],
+   "change_21_22_c": 7.84,
+   "max_abs_diff_from_sample_average_c": 0.042
+  }
+ },
+ "capacity_relative_to_rolling_median_pct": {
+  "B0033": {
+   "finite": true,
+   "top2": [
+    46,
+    114
+   ],
+   "46": 16.1,
+   "114": 29.3,
+   "third": [
+    146,
+    7.9
+   ]
+  },
+  "B0034": {
+   "finite": true,
+   "top2": [
+    46,
+    114
+   ],
+   "46": 18.7,
+   "114": 29.2,
+   "third": [
+    22,
+    9.9
+   ]
+  },
+  "B0036": {
+   "finite": true,
+   "top2": [
+    46,
+    114
+   ],
+   "46": 12.7,
+   "114": 45.6,
+   "third": [
+    68,
+    1.5
+   ]
+  }
+ },
  "other_channels_21_22": {
   "dV_on_v": {
    "change_21_22": -2.902,
@@ -637,6 +741,21 @@
    "check": "B0036 discharge 114: recorded Capacity equals integrated measured current",
    "pass": true,
    "detail": "recorded 2.4441 Ah, integral 2.4441 Ah, record 4424.2 s"
+  },
+  {
+   "check": "average temperature: B0036 discharges 1-21 vs 22-197 do not overlap, and the 21 -> 22 change exceeds the whole range of 22-197",
+   "pass": true,
+   "detail": "1-21 in [24.83, 27.25] C; 22-197 in [30.07, 34.70] C; 21 -> 22 +7.81 C = 1.69 x the range of 22-197"
+  },
+  {
+   "check": "average temperature: every B0036 discharge 1-21 is below every B0005 discharge",
+   "pass": true,
+   "detail": "B0036 1-21 at most 27.25 C; B0005 in [31.33, 34.31] C"
+  },
+  {
+   "check": "Capacity relative to the median of the nine discharges centred on it (fewer at the ends): in each of B0033, B0034 and B0036 the two largest values belong to discharges 46 and 114",
+   "pass": true,
+   "detail": "B0033 46 +16.1 %, 114 +29.3 %; B0034 46 +18.7 %, 114 +29.2 %; B0036 46 +12.7 %, 114 +45.6 %; next largest +9.9 % (B0034, discharge 22)"
   }
  ],
  "all_pass": true

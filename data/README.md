@@ -4,7 +4,7 @@ The four files in this folder are the inputs of `scripts/check_b0036.py`, copied
 Prognostics Data Repository, "Battery Data Set" (B. Saha and K. Goebel, 2007, NASA Ames Research Center,
 Moffett Field, CA). They are added here because the repository download
 https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip returned HTTP 403 on 4 and 6 December 2026.
-They are not part of the archived package (https://doi.org/10.5281/zenodo.24892543).
+They are not part of the archived packages (https://doi.org/10.5281/zenodo.24892542, all versions).
 
 | File | Taken from | Size (bytes) | SHA-256 |
 |---|---|---|---|

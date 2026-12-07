@@ -1,0 +1,178 @@
+{
+ "script": "check_exposure.py",
+ "inputs": {
+  "B0036": "40511cccf0262d61b8345fdfe6c4e0a67ccc42e7f5e869ec32c7f33619e7dc15",
+  "frontiers": "76785aebcc55665c33a858916d432af1211eae44934d60314ae1a5e5dd1adf2d",
+  "kaggle metadata.csv": "182fcf36be0899db30ec0f7b04ed32e11fdf1cbd308241b22ea2a2722f5bc4f8",
+  "mendeley": "0f489f3c8aa21b906facfd08aea797e82ff50712d421e87331e51eaa16d98b70",
+  "islek": {
+   "results/frozen_core/f5_raw_provenance/online_cycle_raw_provenance_v2.csv": "612141fc19597c079e48fb4758fe7232542239ea08cf3cb208c64c4ac1213934",
+   "results/frozen_core/f1_temperature_ood/temperature_condition_cycle_predictions.csv": "c7f64196198d2199935339226d71c7b7a6a89c1689131fa88742142e4fc5960c",
+   "deployment/esp32_c6/canonical_deployment/final_online_rf20x7/final_online_training_features.npz": "1faf11802ab082e470b26257c8e34a9eb33c50a70ebea8ff385c4043e2f30acd",
+   "deployment/esp32_c6/canonical_deployment/final_online_rf20x7/feature_order.csv": "afc3cb83a911e51e2f08f9258d9addbe056d636331d07a2e6760eab56f88ef0b",
+   "deployment/esp32_c6/canonical_deployment/final_online_rf20x7/final_online_training_manifest.csv": "812947545535dd87e33137a4e1efee10ebd67ab4c63bfb80c010ac37b465b762"
+  }
+ },
+ "frontiers": {
+  "rows": 3920,
+  "matched": 3920,
+  "early_rows_2_21": 400,
+  "rows_46": 20,
+  "rows_114": 20,
+  "discharges": [
+   2,
+   197
+  ],
+  "max_abs_difference": 4.96740426569886e-09,
+  "soh": {
+   "discharge_114": 122.0116,
+   "discharge_46": 99.1133,
+   "largest_other": 90.0882,
+   "iqr_factor_range_only_114": [
+    1.1044,
+    2.813
+   ],
+   "early_flagged_below_factor": 0.1592
+  }
+ },
+ "islek": {
+  "vectors": 195,
+  "early_2_21": 20,
+  "has_1": false,
+  "has_46": true,
+  "has_114": false,
+  "prediction_rows": 390,
+  "models": [
+   "RF_20x7_deployed",
+   "RF_full_150"
+  ],
+  "temperature_rise_median_c": [
+   0.05713,
+   0.06892
+  ],
+  "temperature_rise_iqr_c": [
+   [
+    0.0407,
+    0.0742
+   ],
+   [
+    0.0636,
+    0.073
+   ]
+  ],
+  "max_interpolation_difference_c": 1.7179555698021431e-06
+ },
+ "kaggle": {
+  "records": 486,
+  "files_equal": 394,
+  "files_compared": 394,
+  "capacity_equal": 197
+ },
+ "mendeley": {
+  "Sheet1": {
+   "rows": 197,
+   "temp_values": [
+    24.0
+   ]
+  },
+  "Sheet2": {
+   "rows": 196,
+   "temp_values": [
+    24.0
+   ]
+  },
+  "soh_1_46_114": [
+   55.57,
+   109.78,
+   135.07
+  ]
+ },
+ "checks": [
+  {
+   "name": "sha256 B0036",
+   "pass": true,
+   "detail": "40511cccf0262d61b8345fdfe6c4e0a67ccc42e7f5e869ec32c7f33619e7dc15"
+  },
+  {
+   "name": "sha256 frontiers",
+   "pass": true,
+   "detail": "76785aebcc55665c33a858916d432af1211eae44934d60314ae1a5e5dd1adf2d"
+  },
+  {
+   "name": "sha256 kaggle metadata.csv",
+   "pass": true,
+   "detail": "182fcf36be0899db30ec0f7b04ed32e11fdf1cbd308241b22ea2a2722f5bc4f8"
+  },
+  {
+   "name": "sha256 mendeley",
+   "pass": true,
+   "detail": "0f489f3c8aa21b906facfd08aea797e82ff50712d421e87331e51eaa16d98b70"
+  },
+  {
+   "name": "sha256 of the five archive files read",
+   "pass": true,
+   "detail": "all five match"
+  },
+  {
+   "name": "Frontiers CSV: 3920 B0036 rows, 20 for each of discharges 2-197",
+   "pass": true,
+   "detail": "3920 rows; discharges 2-197 (196); rows per discharge [20]"
+  },
+  {
+   "name": "Frontiers CSV: the voltage, current and temperature of every B0036 row are the means of the next contiguous raw samples of the discharge it names, and exactly one group agrees",
+   "pass": true,
+   "detail": "3920 of 3920 rows, starting at sample 1; largest difference 5.0e-09; samples left at the end of a record: [1]"
+  },
+  {
+   "name": "Frontiers CSV: SoH is the same in all rows of a B0036 discharge; 122.01 in discharge 114, 99.11 in discharge 46 and lower in every other B0036 discharge; on the SoH column of the whole file the interquartile-range rule with factor 1.5 flags exactly the 20 rows of discharge 114",
+   "pass": true,
+   "detail": "discharge 114 122.0116; discharge 46 99.1133; largest other 90.0882 (discharge 3); 29180 rows in the file, flagged at 1.5: 20"
+  },
+  {
+   "name": "Islek-Pekgor archive: every B0036 vector names this raw file and the discharge at its record index; there are 195, one for each of discharges 2-197 except 114",
+   "pass": true,
+   "detail": "195 vectors"
+  },
+  {
+   "name": "Islek-Pekgor archive: every B0036 vector has a frozen prediction from each of two models",
+   "pass": true,
+   "detail": "390 prediction rows, models ['RF_20x7_deployed', 'RF_full_150'], held out ['24C']"
+  },
+  {
+   "name": "Islek-Pekgor archive: every B0036 provenance row points to the manifest row of the same cycle, and the feature vector there has the recorded SHA-256",
+   "pass": true,
+   "detail": "cycle ids agree True; feature hashes 195 of 195"
+  },
+  {
+   "name": "Islek-Pekgor archive: temperature_rise_c of every B0036 vector is the temperature at the end of its window minus that at the start, interpolated in B0036.mat",
+   "pass": true,
+   "detail": "largest difference 1.7e-06 C; window starts 28.4-45.1 s into the record"
+  },
+  {
+   "name": "Kaggle copy: metadata.csv lists the 486 B0036 records in the raw order, each with its raw type",
+   "pass": true,
+   "detail": "486 records: charge 197, discharge 197, impedance 92"
+  },
+  {
+   "name": "Kaggle copy: each of the 197 discharge and 197 charge files of B0036 equals the raw record in every channel and sample, and the Capacity of each discharge in metadata.csv equals the recorded value",
+   "pass": true,
+   "detail": "394 of 394 files equal; Capacity equal in 197 of 197; discharge 1 is 03514.csv, discharge 21 is 03562.csv"
+  },
+  {
+   "name": "Mendeley workbook: battery 36 has one row for each of discharges 1-197 in Sheet1 and 2-197 in Sheet2, in order; the Vmin of each row equals the minimum Voltage_measured of that discharge and of no other (within 1e-12 V), and the Discharge Cycle of each Sheet1 row is the record index of that discharge",
+   "pass": true,
+   "detail": "Sheet1 197 rows, Sheet2 196 rows"
+  },
+  {
+   "name": "Mendeley workbook: Temp is 24 in every battery-36 row of both sheets, the ambient_temperature of every B0036 record",
+   "pass": true,
+   "detail": "Temp values [24.0], [24.0]; ambient_temperature [24.0]"
+  },
+  {
+   "name": "Mendeley workbook: Soh is 135.07 for discharge 114 and 109.78 for discharge 46 in both sheets",
+   "pass": true,
+   "detail": "Sheet1 135.0707 and 109.7777; Sheet2 135.0707 and 109.7777"
+  }
+ ],
+ "all_pass": true
+}

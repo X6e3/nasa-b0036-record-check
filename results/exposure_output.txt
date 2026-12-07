@@ -1,0 +1,22 @@
+PASS sha256 B0036: 40511cccf0262d61b8345fdfe6c4e0a67ccc42e7f5e869ec32c7f33619e7dc15
+PASS sha256 frontiers: 76785aebcc55665c33a858916d432af1211eae44934d60314ae1a5e5dd1adf2d
+PASS sha256 kaggle metadata.csv: 182fcf36be0899db30ec0f7b04ed32e11fdf1cbd308241b22ea2a2722f5bc4f8
+PASS sha256 mendeley: 0f489f3c8aa21b906facfd08aea797e82ff50712d421e87331e51eaa16d98b70
+PASS sha256 of the five archive files read: all five match
+PASS Frontiers CSV: 3920 B0036 rows, 20 for each of discharges 2-197: 3920 rows; discharges 2-197 (196); rows per discharge [20]
+PASS Frontiers CSV: the voltage, current and temperature of every B0036 row are the means of the next contiguous raw samples of the discharge it names, and exactly one group agrees: 3920 of 3920 rows, starting at sample 1; largest difference 5.0e-09; samples left at the end of a record: [1]
+INFO Frontiers CSV B0036 rows: discharges 2-197, rows per discharge [20]; from discharges 2-21: 400; from 46: 20; from 114: 20
+PASS Frontiers CSV: SoH is the same in all rows of a B0036 discharge; 122.01 in discharge 114, 99.11 in discharge 46 and lower in every other B0036 discharge; on the SoH column of the whole file the interquartile-range rule with factor 1.5 flags exactly the 20 rows of discharge 114: discharge 114 122.0116; discharge 46 99.1133; largest other 90.0882 (discharge 3); 29180 rows in the file, flagged at 1.5: 20
+INFO Frontiers CSV SoH: quartiles 76.1445 and 88.1736; the rule flags exactly the 20 rows of discharge 114 for every factor from 1.1044 up to 2.8130; a row of discharges 2-21 is flagged only for a factor below 0.1592
+PASS Islek-Pekgor archive: every B0036 vector names this raw file and the discharge at its record index; there are 195, one for each of discharges 2-197 except 114: 195 vectors
+PASS Islek-Pekgor archive: every B0036 vector has a frozen prediction from each of two models: 390 prediction rows, models ['RF_20x7_deployed', 'RF_full_150'], held out ['24C']
+PASS Islek-Pekgor archive: every B0036 provenance row points to the manifest row of the same cycle, and the feature vector there has the recorded SHA-256: cycle ids agree True; feature hashes 195 of 195
+PASS Islek-Pekgor archive: temperature_rise_c of every B0036 vector is the temperature at the end of its window minus that at the start, interpolated in B0036.mat: largest difference 1.7e-06 C; window starts 28.4-45.1 s into the record
+INFO Islek-Pekgor B0036 vectors: from discharges 2-21: 20; discharge 1 absent, 46 present, 114 absent; temperature_rise_c median 0.0571 C in 2-21 (n=20), 0.0689 C in 22-197 (n=175); interquartile range 0.0407-0.0742 and 0.0636-0.0730 C
+PASS Kaggle copy: metadata.csv lists the 486 B0036 records in the raw order, each with its raw type: 486 records: charge 197, discharge 197, impedance 92
+PASS Kaggle copy: each of the 197 discharge and 197 charge files of B0036 equals the raw record in every channel and sample, and the Capacity of each discharge in metadata.csv equals the recorded value: 394 of 394 files equal; Capacity equal in 197 of 197; discharge 1 is 03514.csv, discharge 21 is 03562.csv
+PASS Mendeley workbook: battery 36 has one row for each of discharges 1-197 in Sheet1 and 2-197 in Sheet2, in order; the Vmin of each row equals the minimum Voltage_measured of that discharge and of no other (within 1e-12 V), and the Discharge Cycle of each Sheet1 row is the record index of that discharge: Sheet1 197 rows, Sheet2 196 rows
+PASS Mendeley workbook: Temp is 24 in every battery-36 row of both sheets, the ambient_temperature of every B0036 record: Temp values [24.0], [24.0]; ambient_temperature [24.0]
+PASS Mendeley workbook: Soh is 135.07 for discharge 114 and 109.78 for discharge 46 in both sheets: Sheet1 135.0707 and 109.7777; Sheet2 135.0707 and 109.7777
+INFO Mendeley workbook Sheet1 battery 36: Soh 55.57 for discharge 1, 109.78 for 46, 135.07 for 114; largest difference between Discharge Ah and the recorded Capacity 0.0079 Ah
+ALL PASS
